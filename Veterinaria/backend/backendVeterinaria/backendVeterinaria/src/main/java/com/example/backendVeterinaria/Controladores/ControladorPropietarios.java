@@ -25,4 +25,9 @@ public class ControladorPropietarios {
     public String InsertarPropietarios(@RequestBody ArrayList<Propietarios> ListarPropietarios){
         return servicioPropietario.InsertarPropietarios(ListarPropietarios);
     }
+
+    @PutMapping("/ModificarPropietario")
+    public String ModificarPropietario(@RequestBody Propietarios pro){
+        return servicioPropietario.ModificarPropietario(pro);
+    }
 }

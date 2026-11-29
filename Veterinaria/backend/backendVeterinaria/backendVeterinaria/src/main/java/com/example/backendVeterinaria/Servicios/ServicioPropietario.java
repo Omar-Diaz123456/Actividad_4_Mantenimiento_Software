@@ -69,15 +69,39 @@ public class ServicioPropietario {
         return (root, query, criteriaBuilder) -> {
             List<Predicate> predicates = new ArrayList<>();
 
-            if (propietarioFiltro.getNombres() != null && propietarioFiltro.getNombres() != ""){
+            /*if (propietarioFiltro.getNombres() != null && propietarioFiltro.getNombres() != ""){
                 String like = "%" + propietarioFiltro.getNombres() + "%";
                 predicates.add(criteriaBuilder.like(root.get("nombre"), like));
             }
             if (propietarioFiltro.getNumeroDocumento() != null && propietarioFiltro.getNumeroDocumento() != ""){
                 predicates.add(criteriaBuilder.equal(root.get("nombre"), propietarioFiltro.getNumeroDocumento()));
-            }
+            }*/
 
             return criteriaBuilder.and(predicates.toArray(new Predicate[0]));
         };
+    }
+
+    public String ModificarPropietario(Propietarios prop){
+        String mensaje;
+        try {
+            if (prop != null){
+                prop = repositorioPropietario.findByidPropietario(prop.getIdPropietario());
+                Propietarios pro = repositorioPropietario.save(prop);
+
+                if (prop.getMascotas() != null && !prop.getMascotas().isEmpty()){
+                    ArrayList<Mascotas> ListadoMascotas = new ArrayList<>(prop.getMascotas());
+                    servicioMascotas.InsertarMascotas(ListadoMascotas, pro);
+                }
+                mensaje = "PROPIETARIOS MODIFICADO CON EXITO";
+            }else {
+                mensaje  = "NO SE RECIBIO NINGUN PROPIETARIO";
+            }
+            return mensaje;
+        }catch (Exception e){
+            mensaje  = "OCURRIO UN ERROR MODIFICANDO PROPIETARIOS: " + e.getMessage() + "\\n";
+            e.printStackTrace();
+
+            return mensaje;
+        }
     }
 }
