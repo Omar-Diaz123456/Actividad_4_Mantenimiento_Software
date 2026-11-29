@@ -42,19 +42,16 @@ public class ServicioHistoriaClinica {
         };
     }
 
-    public String InsertarHistoria(Veterinario Veterinario, Mascotas mascota){
+    public String InsertarHistoria(ArrayList<HistoriaClinica> ListadoHistorias, Mascotas mascota, Veterinario VeterinarioIngresado){
         String mensaje;
         try {
-            ArrayList<HistoriaClinica> ListatoHistorias = new ArrayList<>(Veterinario.getHistoriaClinicas());
 
-            if (ListatoHistorias.size() > 0){
+            if (ListadoHistorias.size() > 0){
 
-                for (HistoriaClinica registro : ListatoHistorias){
-                    Mascotas mascotaSave = new Mascotas();
-                    Veterinario doctor = new Veterinario();
+                for (HistoriaClinica registro : ListadoHistorias){
 
-                    registro.setMascotas(mascotaSave);
-                    registro.setVeterinario(doctor);
+                    registro.setMascotas(mascota);
+                    registro.setVeterinario(VeterinarioIngresado);
 
                     repositorioHistoriaClinica.save(registro);
                 }
