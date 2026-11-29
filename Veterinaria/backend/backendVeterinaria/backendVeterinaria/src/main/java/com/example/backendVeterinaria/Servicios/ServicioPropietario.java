@@ -18,9 +18,11 @@ import java.util.List;
 @Service
 public class ServicioPropietario {
     private RepositorioPropietario repositorioPropietario;
+    private ServicioMascotas servicioMascotas;
 
-    public ServicioPropietario(RepositorioPropietario repositorioPropietario) {
+    public ServicioPropietario(RepositorioPropietario repositorioPropietario, ServicioMascotas servicioMascotas) {
         this.repositorioPropietario = repositorioPropietario;
+        this.servicioMascotas = servicioMascotas;
     }
 
     public Propietarios ObtenerPropietario(Propietarios propietario){
@@ -34,9 +36,13 @@ public class ServicioPropietario {
             if (ListatoPropietarios.size() > 0){
                 for (Propietarios prop : ListatoPropietarios){
 
-                    ArrayList<Mascotas> ListadoMascotas = new ArrayList<>(prop.getMascotas());
 
                     Propietarios pro = repositorioPropietario.save(prop);
+
+                    if (prop.getMascotas() != null && !prop.getMascotas().isEmpty()){
+                        ArrayList<Mascotas> ListadoMascotas = new ArrayList<>(prop.getMascotas());
+                        servicioMascotas.InsertarMascotas(ListadoMascotas, pro);
+                    }
 
                     //GUARDAR SERVICIO MASCOTAS
                 }
@@ -46,7 +52,8 @@ public class ServicioPropietario {
             }
             return mensaje;
         }catch (Exception e){
-            mensaje  = "OCURRIO UN ERROR INSERTANDO PROPIETARIOS";
+            mensaje  = "OCURRIO UN ERROR INSERTANDO PROPIETARIOS: " + e.getMessage() + "\\n";
+            e.printStackTrace();
 
             return mensaje;
         }
