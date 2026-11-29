@@ -1,0 +1,74 @@
+<app-navbar />
+<div class="contenedor">
+  <div class="tarjeta tabla-card">
+    <h2>📖 Historia clínica</h2>
+    <p class="sub">Registra la atención de una mascota</p>
+
+    @if (mascotas.length === 0 || veterinarios.length === 0) {
+      <p class="msg-error">
+        ⚠️ Necesitas al menos una mascota y un veterinario registrados para crear una historia.
+      </p>
+    }
+
+    <form (ngSubmit)="guardar()">
+      <div class="fila">
+        <div>
+          <label for="mascota">Mascota</label>
+          <select id="mascota" name="mascota" [(ngModel)]="form.idMascota">
+            <option [ngValue]="null">Selecciona...</option>
+            @for (m of mascotas; track m.idMascota) {
+              <option [ngValue]="m.idMascota">{{ m.nombre }} ({{ m.especie }})</option>
+            }
+          </select>
+        </div>
+        <div>
+          <label for="vet">Veterinario</label>
+          <select id="vet" name="vet" [(ngModel)]="form.idVeterinario">
+            <option [ngValue]="null">Selecciona...</option>
+            @for (v of veterinarios; track v.idVeterinario) {
+              <option [ngValue]="v.idVeterinario">{{ v.nombre }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <label for="fecha">Fecha</label>
+      <input id="fecha" name="fecha" type="date" [(ngModel)]="form.fecha" />
+
+      <label for="obs">Observación</label>
+      <textarea id="obs" name="obs" rows="4" [(ngModel)]="form.observacion"></textarea>
+
+      @if (error) { <p class="msg-error">⚠️ {{ error }} Vuelve a intentar.</p> }
+      @if (exito) { <p class="msg-ok">✅ {{ exito }}</p> }
+
+      <button class="btn" type="submit">Guardar historia</button>
+    </form>
+
+    <h3 class="titulo-lista">Historias registradas</h3>
+
+    @if (lista.length === 0) {
+      <p class="vacio">Aún no hay historias clínicas.</p>
+    } @else {
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr><th>Fecha</th><th>Mascota</th><th>Veterinario</th><th>Observación</th><th></th></tr>
+          </thead>
+          <tbody>
+            @for (h of lista; track h.idHistoria) {
+              <tr>
+                <td>{{ h.fecha }}</td>
+                <td>{{ nombreMascota(h.idMascota) }}</td>
+                <td>{{ nombreVet(h.idVeterinario) }}</td>
+                <td>{{ h.observacion }}</td>
+                <td><button class="mini rojo" (click)="eliminar(h)">🗑️</button></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    <a class="link" routerLink="/registrar-mascota">← Volver</a>
+  </div>
+</div>

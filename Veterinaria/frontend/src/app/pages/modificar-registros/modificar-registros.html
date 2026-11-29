@@ -1,0 +1,66 @@
+<div class="contenedor">
+  <div class="tarjeta ancha">
+    @if (!mascota) {
+      <h2>😕 Mascota no encontrada</h2>
+      <p class="sub">Puede que la página se haya recargado y los datos en memoria se perdieron.</p>
+      <a class="link" routerLink="/ver-registros">Volver a registros</a>
+    } @else {
+      <h2>✏️ Modificar registro</h2>
+      <p class="sub">Editando a {{ mascota.nombre }}</p>
+
+      <form (ngSubmit)="guardar()">
+        <div class="fila">
+          <div>
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" [(ngModel)]="mascota.nombre" />
+          </div>
+          <div>
+            <label for="especie">Especie</label>
+            <select id="especie" name="especie" [(ngModel)]="mascota.especie">
+              <option value="Perro">Perro</option>
+              <option value="Gato">Gato</option>
+              <option value="Ave">Ave</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="fila">
+          <div>
+            <label for="raza">Raza</label>
+            <input id="raza" name="raza" [(ngModel)]="mascota.raza" />
+          </div>
+          <div>
+            <label for="color">Color</label>
+            <input id="color" name="color" [(ngModel)]="mascota.color" />
+          </div>
+        </div>
+
+        <div class="fila">
+          <div>
+            <label for="edad">Edad (años)</label>
+            <input id="edad" name="edad" type="number" [(ngModel)]="mascota.edad" />
+          </div>
+          <div>
+            <label for="peso">Peso (kg)</label>
+            <input id="peso" name="peso" type="number" step="1" min="1" [(ngModel)]="mascota.peso" />
+          </div>
+        </div>
+
+        <label for="genero">Género</label>
+        <select id="genero" name="genero" [(ngModel)]="mascota.genero">
+          <option value="Macho">Macho</option>
+          <option value="Hembra">Hembra</option>
+        </select>
+
+        @if (error) {
+          <p class="msg-error">⚠️ {{ error }}</p>
+        }
+
+        <button class="btn" type="submit">Guardar cambios</button>
+      </form>
+
+      <a class="link" routerLink="/ver-registros">Cancelar</a>
+    }
+  </div>
+</div>

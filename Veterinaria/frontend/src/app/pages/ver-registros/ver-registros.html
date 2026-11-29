@@ -1,0 +1,41 @@
+<app-navbar />
+<div class="contenedor">
+  <div class="tarjeta tabla-card">
+    <h2>📋 Registros guardados</h2>
+    <p class="sub">Mascotas registradas</p>
+
+    @if (mascotas.length === 0) {
+      <p class="vacio">Aún no hay mascotas registradas.</p>
+    } @else {
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th><th>Especie</th><th>Raza</th><th>Edad</th>
+              <th>Color</th><th>Peso</th><th>Género</th><th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (m of mascotas; track m.idMascota) {
+              <tr>
+                <td>{{ m.nombre }}</td>
+                <td>{{ m.especie }}</td>
+                <td>{{ m.raza }}</td>
+                <td>{{ m.edad }}</td>
+                <td>{{ m.color }}</td>
+                <td>{{ m.peso }} kg</td>
+                <td>{{ m.genero }}</td>
+                <td class="acciones">
+                  <button class="mini" (click)="editar(m.idMascota)">✏️</button>
+                  <button class="mini rojo" (click)="eliminar(m)">🗑️</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    <a class="link" routerLink="/registrar-mascota">+ Registrar otra mascota</a>
+  </div>
+</div>

@@ -1,0 +1,63 @@
+.ancha { max-width: 560px; }
+
+.fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.datos {
+  list-style: none;
+  padding: 16px;
+  margin: 0;
+  background: var(--bg);
+  border-radius: 10px;
+}
+.datos li { padding: 6px 0; font-size: 14px; }
+
+/* NUEVO: sección mascota */
+.seccion-mascota {
+  margin-top: 18px;
+  padding: 16px;
+  background: var(--bg);
+  border-radius: 12px;
+}
+
+.seccion-mascota h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.actions-mascota {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+/* NUEVO: mensajes */
+.msg-error {
+  color: #ff6b6b;
+  margin: 8px 0;
+}
+
+.msg-ok {
+  color: #2dd4bf; /* turquesa */
+  margin: 8px 0;
+  font-weight: 600;
+}
+
+.btn-secondary {
+  opacity: 0.9;
+}
+
+/* Si en tu proyecto ya existe .btn-secondary, puedes quitar esto */
+.btn-secondary {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: inherit;
+}
+
+@media (max-width: 520px) {
+  .fila { grid-template-columns: 1fr; }
+}

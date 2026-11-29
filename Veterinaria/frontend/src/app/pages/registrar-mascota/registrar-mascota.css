@@ -1,0 +1,19 @@
+.ancha { max-width: 560px; }
+
+.fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.secundario {
+  background: #fff;
+  color: var(--primary-dark);
+  border: 2px solid var(--primary);
+  margin-top: 12px;
+}
+.secundario:hover { background: var(--bg); }
+
+@media (max-width: 520px) {
+  .fila { grid-template-columns: 1fr; }
+}

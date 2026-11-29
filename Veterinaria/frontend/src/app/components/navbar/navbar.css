@@ -1,0 +1,11 @@
+.barra {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+  gap: 12px; padding: 12px 24px; background: var(--primary-dark); color: #fff;
+}
+.logo { font-weight: 700; font-size: 18px; }
+.enlaces { display: flex; gap: 6px; flex-wrap: wrap; }
+.enlaces a {
+  color: #fff; text-decoration: none; padding: 8px 12px; border-radius: 8px; font-size: 14px;
+}
+.enlaces a:hover { background: rgba(255, 255, 255, 0.15); }
+.enlaces a.activo { background: rgba(255, 255, 255, 0.25); font-weight: 600; }

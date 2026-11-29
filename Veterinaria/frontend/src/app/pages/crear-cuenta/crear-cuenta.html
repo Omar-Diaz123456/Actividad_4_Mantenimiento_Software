@@ -1,0 +1,150 @@
+<div class="contenedor">
+  <div class="tarjeta ancha">
+    @if (!datosValidos) {
+    <h2>🐶 Crear cuenta</h2>
+    <p class="sub">Ingresa tus datos como propietario</p>
+
+    <form (ngSubmit)="crearCuenta()">
+      <div class="fila">
+        <div>
+          <label for="nombres">Nombres</label>
+          <input id="nombres" name="nombres" [(ngModel)]="propietario.nombres" />
+        </div>
+        <div>
+          <label for="apellidos">Apellidos</label>
+          <input id="apellidos" name="apellidos" [(ngModel)]="propietario.apellidos" />
+        </div>
+      </div>
+
+      <label for="correo">Correo</label>
+      <input id="correo" name="correo" type="email" [(ngModel)]="propietario.correo" />
+
+      <div class="fila">
+        <div>
+          <label for="telefono">Teléfono</label>
+          <input id="telefono" name="telefono" [(ngModel)]="propietario.telefono" />
+        </div>
+        <div>
+          <label for="documento">Número de documento</label>
+          <input id="documento" name="documento" [(ngModel)]="propietario.numeroDocumento" />
+        </div>
+      </div>
+
+      <label for="genero">Género</label>
+      <select id="genero" name="genero" [(ngModel)]="propietario.genero">
+        <option value="">Selecciona...</option>
+        <option value="Masculino">Masculino</option>
+        <option value="Femenino">Femenino</option>
+        <option value="Otro">Otro</option>
+      </select>
+
+      <label for="direccion">Dirección</label>
+      <input id="direccion" name="direccion" [(ngModel)]="propietario.direccion" />
+
+
+      <!-- NUEVA SECCIÓN: Registrar mascota -->
+      <div class="seccion-mascota">
+        <h3>🐾 Registrar mascota</h3>
+        <p class="sub">Completa los datos de la mascota</p>
+
+        <form (ngSubmit)="crearMascota()">
+          <div class="fila">
+            <div>
+              <label for="masc-nombre">Nombre</label>
+              <input id="masc-nombre" name="masc-nombre" [(ngModel)]="mascota.nombre" />
+            </div>
+
+            <div>
+              <label for="masc-raza">Raza</label>
+              <input id="masc-raza" name="masc-raza" [(ngModel)]="mascota.raza" />
+            </div>
+          </div>
+
+          <div class="fila">
+            <div>
+              <label for="masc-edad">Edad</label>
+              <input id="masc-edad" name="masc-edad" type="number" min="0" [(ngModel)]="mascota.edad" />
+            </div>
+
+            <div>
+              <label for="masc-color">Color</label>
+              <input id="masc-color" name="masc-color" [(ngModel)]="mascota.color" />
+            </div>
+          </div>
+
+          <div class="fila">
+            <div>
+              <label for="masc-peso">Peso</label>
+              <input id="masc-peso" name="masc-peso" type="number" min="0" [(ngModel)]="mascota.peso" />
+            </div>
+
+            <div>
+              <label for="masc-genero">Género</label>
+              <input id="masc-genero" name="masc-genero" [(ngModel)]="mascota.genero"
+                placeholder="Ej: Macho / Hembra / Otro" />
+            </div>
+          </div>
+
+          <label for="masc-especie">Especie</label>
+          <input id="masc-especie" name="masc-especie" [(ngModel)]="mascota.especie" />
+
+          <div class="actions-mascota">
+            <button class="btn" type="submit">Guardar mascota</button>
+            <button class="btn btn-secondary" type="button" (click)="reiniciarMascota()">
+              Limpiar
+            </button>
+          </div>
+
+          @if (errorMascota) {
+          <p class="msg-error">⚠️ {{ errorMascota }}</p>
+          }
+          @if (mascotaCreadaOk) {
+          <p class="msg-ok">✅ Mascota registrada correctamente</p>
+                  
+
+          <table class="table table-striped-columns">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Raza</th>
+                <th>Edad</th>
+                <th>Color</th>
+                <th>Peso</th>
+                <th>Género</th>
+                <th>Especie</th>                                
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let mascota of listadoMascotas">
+                <td>{{ mascota.nombre }}</td>
+                <td>{{ mascota.raza }}</td>
+                <td>{{ mascota.edad }}</td>
+                <td>{{ mascota.color }}</td>
+                <td>{{ mascota.peso }}</td>
+                <td>{{ mascota.genero }}</td>
+                <td>{{ mascota.especie }}</td>
+              </tr>
+            </tbody>
+          </table>
+          }
+        </form>
+      </div>
+
+
+
+      @if (error) {
+      <p class="msg-error">⚠️ {{ error }} Vuelve a intentar.</p>
+      }
+
+      <button class="btn" type="submit">Crear cuenta</button>
+    </form>
+
+    <a class="link" routerLink="/login">¿Ya tienes cuenta? Inicia sesión</a>
+    } @else {
+
+    <button class="btn" (click)="continuar()">Continuar a registrar mascotas</button>
+    <a class="link" (click)="corregir()" style="cursor:pointer">Corregir datos</a>
+    }
+  </div>
+</div>
