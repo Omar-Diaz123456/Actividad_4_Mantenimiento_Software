@@ -27,6 +27,9 @@ public class ServicioVeterinario {
         return repositorioVeterinario.findByidVeterinario(veterinario.getIdVeterinario());
     }
 
+
+
+
     public String InsertarVeterinario(ArrayList<Veterinario> ListatoVeterinario){
         String mensaje;
         try {
@@ -46,6 +49,9 @@ public class ServicioVeterinario {
             return mensaje;
         }
     }
+
+
+    
 
     public Page<Veterinario> ListarVeterinarios(Veterinario veterinarioFiltro, int pagina, int tamañoPagina) {
         //Pageable pageable = PageRequest.of(pagina, tamañoPagina, Sort.by("nomcompleto").ascending());
