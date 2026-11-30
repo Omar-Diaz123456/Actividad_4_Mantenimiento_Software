@@ -1,0 +1,24 @@
+<app-navbar />
+
+<div class="contenedor">
+  <div class="tarjeta tabla-card">
+    <h2>🏠 Bienvenido, {{ sesion.propietarioActivo?.nombres }}</h2>
+    <p class="sub">¿A dónde quieres ir?</p>
+
+    <h3 class="menu-titulo">Registrar</h3>
+    <div class="menu-grid">
+      <a class="menu-btn" routerLink="/propietarios/nuevo"><span>👤</span>Propietario</a>
+      <a class="menu-btn" routerLink="/veterinarios/nuevo"><span>🩺</span>Veterinario</a>
+      <a class="menu-btn" routerLink="/registrar-mascota"><span>🐶</span>Mascota</a>
+      <a class="menu-btn" routerLink="/historia-clinica"><span>📖</span>Historia clínica</a>
+    </div>
+
+    <h3 class="menu-titulo">Consultar</h3>
+    <div class="menu-grid">
+      <a class="menu-btn" routerLink="/propietarios"><span>📋</span>Propietarios</a>
+      <a class="menu-btn" routerLink="/veterinarios"><span>📋</span>Veterinarios</a>
+      <a class="menu-btn" routerLink="/ver-registros"><span>📋</span>Mascotas y carnet</a>
+      <a class="menu-btn" routerLink="/carnets"><span>💉</span>Carnets de vacunas</a>
+    </div>
+  </div>
+</div>

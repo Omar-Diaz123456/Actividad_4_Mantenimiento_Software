@@ -1,0 +1,53 @@
+<app-navbar />
+
+<div class="contenedor">
+  <div class="tarjeta ancha">
+    <h2>👤 Registrar propietario</h2>
+    <p class="sub">Datos del dueño de la mascota</p>
+
+    <form (ngSubmit)="registrar()">
+      <div class="fila">
+        <div>
+          <label for="nombres">Nombres</label>
+          <input id="nombres" name="nombres" [(ngModel)]="p.nombres" />
+        </div>
+        <div>
+          <label for="apellidos">Apellidos</label>
+          <input id="apellidos" name="apellidos" [(ngModel)]="p.apellidos" />
+        </div>
+      </div>
+
+      <label for="correo">Correo</label>
+      <input id="correo" name="correo" type="email" [(ngModel)]="p.correo" />
+
+      <div class="fila">
+        <div>
+          <label for="telefono">Teléfono</label>
+          <input id="telefono" name="telefono" [(ngModel)]="p.telefono" />
+        </div>
+        <div>
+          <label for="documento">Número de documento</label>
+          <input id="documento" name="documento" [(ngModel)]="p.numeroDocumento" />
+        </div>
+      </div>
+
+      <label for="genero">Género</label>
+      <select id="genero" name="genero" [(ngModel)]="p.genero">
+        <option value="">Selecciona...</option>
+        <option value="Masculino">Masculino</option>
+        <option value="Femenino">Femenino</option>
+        <option value="Otro">Otro</option>
+      </select>
+
+      <label for="direccion">Dirección</label>
+      <input id="direccion" name="direccion" [(ngModel)]="p.direccion" />
+
+      @if (error) { <p class="msg-error">⚠️ {{ error }} Vuelve a intentar.</p> }
+      @if (exito) { <p class="msg-ok">✅ {{ exito }}</p> }
+
+      <button class="btn" type="submit">Registrar propietario</button>
+    </form>
+
+    <a class="link" routerLink="/propietarios">Ver propietarios registrados</a>
+  </div>
+</div>

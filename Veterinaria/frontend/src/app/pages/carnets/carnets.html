@@ -1,0 +1,36 @@
+<app-navbar />
+
+<div class="contenedor">
+  <div class="tarjeta tabla-card">
+    <h2>💉 Carnets de vacunación</h2>
+    <p class="sub">Elige una mascota para ver o registrar sus vacunas</p>
+
+    <input class="buscador" name="busqueda" [(ngModel)]="busqueda" placeholder="🔍 Buscar por nombre, especie o raza..." />
+
+    @if (mascotas.length === 0) {
+      <p class="vacio">{{ total === 0 ? 'Aún no hay mascotas registradas.' : 'No hay resultados para tu búsqueda.' }}</p>
+    } @else {
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr><th>Mascota</th><th>Especie</th><th>Propietario</th><th>Vacunas</th><th></th></tr>
+          </thead>
+          <tbody>
+            @for (m of mascotas; track m.idMascota) {
+              <tr>
+                <td>{{ m.nombre }}</td>
+                <td>{{ m.especie }}</td>
+                <td>{{ nombrePropietario(m.idPropietario) }}</td>
+                <td>{{ cantidadVacunas(m.idMascota) }}</td>
+                <td>
+  <a class="btn-chico" [routerLink]="['/carnet', m.idMascota]">Abrir carnet</a>
+  <a class="btn-chico" [href]="urlPdf(m.idMascota)" target="_blank">📄 PDF</a>
+</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>

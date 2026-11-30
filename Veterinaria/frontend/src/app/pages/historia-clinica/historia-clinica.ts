@@ -1,15 +1,15 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { Navbar } from '../../components/navbar/navbar';
 import { Historia, HistoriaService } from '../../services/historia';
 import { Mascota, MascotaService } from '../../services/mascota';
 import { Veterinario, VeterinarioService } from '../../services/veterinario';
-import { Navbar } from '../../components/navbar/navbar';
-// en el decorador: imports: [..., Navbar],
+import { hoy } from '../../services/validaciones';
 
 @Component({
   selector: 'app-historia-clinica',
-  imports: [FormsModule, RouterLink,Navbar],
+  imports: [FormsModule, RouterLink, Navbar],
   templateUrl: './historia-clinica.html',
   styleUrl: './historia-clinica.css',
 })
@@ -17,6 +17,7 @@ export class HistoriaClinica {
   form = this.vacio();
   error = '';
   exito = '';
+  readonly hoy = hoy();
 
   constructor(
     private historias: HistoriaService,
@@ -33,13 +34,22 @@ export class HistoriaClinica {
     };
   }
 
-  get mascotas(): Mascota[] { return this.mascotasSrv.listar(); }
-  get veterinarios(): Veterinario[] { return this.vetsSrv.listar(); }
-  get lista(): Historia[] { return this.historias.listar(); }
+  get mascotas(): Mascota[] {
+    return this.mascotasSrv.listar();
+  }
+
+  get veterinarios(): Veterinario[] {
+    return this.vetsSrv.listar();
+  }
+
+  get lista(): Historia[] {
+    return this.historias.listar();
+  }
 
   nombreMascota(id: number) {
     return this.mascotasSrv.obtener(id)?.nombre ?? 'Desconocida';
   }
+
   nombreVet(id: number) {
     return this.vetsSrv.obtener(id)?.nombre ?? 'Desconocido';
   }
@@ -52,12 +62,20 @@ export class HistoriaClinica {
       this.error = 'Todos los campos son obligatorios.';
       return;
     }
+    if (f.fecha > this.hoy) {
+      this.error = 'La fecha no puede ser futura.';
+      return;
+    }
+    if (f.observacion.trim().length < 10) {
+      this.error = 'La observación debe tener al menos 10 caracteres.';
+      return;
+    }
 
     this.historias.agregar({
       idMascota: f.idMascota,
       idVeterinario: f.idVeterinario,
       fecha: f.fecha,
-      observacion: f.observacion,
+      observacion: f.observacion.trim(),
     });
     this.error = '';
     this.exito = 'Historia clínica guardada correctamente.';

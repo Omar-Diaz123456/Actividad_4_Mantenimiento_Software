@@ -1,54 +1,29 @@
 <app-navbar />
+
 <div class="contenedor">
   <div class="tarjeta tabla-card">
-    <h2>🩺 Veterinarios</h2>
-    <p class="sub">Registra y consulta al personal veterinario</p>
-
-    <form (ngSubmit)="registrar()">
-      <div class="fila">
-        <div>
-          <label for="nombre">Nombre</label>
-          <input id="nombre" name="nombre" [(ngModel)]="vet.nombre" />
-        </div>
-        <div>
-          <label for="documento">Número de documento</label>
-          <input id="documento" name="documento" [(ngModel)]="vet.numeroDocumento" />
-        </div>
+    <div class="cabecera">
+      <div>
+        <h2>📋 Veterinarios</h2>
+        <p class="sub">Mostrando {{ veterinarios.length }} de {{ total }}</p>
       </div>
+      <a class="btn-chico" routerLink="/veterinarios/nuevo">+ Nuevo veterinario</a>
+    </div>
 
-      <div class="fila">
-        <div>
-          <label for="cargo">Cargo</label>
-          <input id="cargo" name="cargo" [(ngModel)]="vet.cargo" />
-        </div>
-        <div>
-          <label for="fecha">Fecha de contrato</label>
-          <input id="fecha" name="fecha" type="date" [(ngModel)]="vet.fechaContrato" />
-        </div>
-      </div>
-
-      <label for="tarjeta">Tarjeta profesional</label>
-      <input id="tarjeta" name="tarjeta" [(ngModel)]="vet.numeroTarjetaProfesional" />
-
-      @if (error) { <p class="msg-error">⚠️ {{ error }} Vuelve a intentar.</p> }
-      @if (exito) { <p class="msg-ok">✅ {{ exito }}</p> }
-
-      <button class="btn" type="submit">Registrar veterinario</button>
-    </form>
-
-    <h3 class="titulo-lista">Veterinarios registrados</h3>
+    <input class="buscador" name="busqueda" [(ngModel)]="busqueda" placeholder="🔍 Buscar por nombre, documento o cargo..." />
 
     @if (veterinarios.length === 0) {
-      <p class="vacio">Aún no hay veterinarios registrados.</p>
+      <p class="vacio">{{ total === 0 ? 'Aún no hay veterinarios registrados.' : 'No hay resultados para tu búsqueda.' }}</p>
     } @else {
       <div class="scroll">
         <table>
           <thead>
-            <tr><th>Nombre</th><th>Documento</th><th>Cargo</th><th>Contrato</th><th>T. profesional</th><th></th></tr>
+            <tr><th>#</th><th>Nombre</th><th>Documento</th><th>Cargo</th><th>Contrato</th><th>T. profesional</th><th></th></tr>
           </thead>
           <tbody>
-            @for (v of veterinarios; track v.idVeterinario) {
+            @for (v of veterinarios; track v.idVeterinario; let i = $index) {
               <tr>
+                <td>{{ i + 1 }}</td>
                 <td>{{ v.nombre }}</td>
                 <td>{{ v.numeroDocumento }}</td>
                 <td>{{ v.cargo }}</td>
@@ -61,7 +36,5 @@
         </table>
       </div>
     }
-
-    <a class="link" routerLink="/registrar-mascota">← Volver</a>
   </div>
 </div>

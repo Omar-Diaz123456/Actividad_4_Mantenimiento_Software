@@ -1,0 +1,42 @@
+<app-navbar />
+
+<div class="contenedor">
+  <div class="tarjeta ancha">
+    <h2>🩺 Registrar veterinario</h2>
+    <p class="sub">Datos del personal veterinario</p>
+
+    <form (ngSubmit)="registrar()">
+      <div class="fila">
+        <div>
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" [(ngModel)]="vet.nombre" />
+        </div>
+        <div>
+          <label for="documento">Número de documento</label>
+          <input id="documento" name="documento" [(ngModel)]="vet.numeroDocumento" />
+        </div>
+      </div>
+
+      <div class="fila">
+        <div>
+          <label for="cargo">Cargo</label>
+          <input id="cargo" name="cargo" [(ngModel)]="vet.cargo" />
+        </div>
+        <div>
+          <label for="fecha">Fecha de contrato</label>
+          <input id="fecha" name="fecha" type="date" [max]="hoy" [(ngModel)]="vet.fechaContrato" />
+        </div>
+      </div>
+
+      <label for="tarjeta">Tarjeta profesional</label>
+      <input id="tarjeta" name="tarjeta" [(ngModel)]="vet.numeroTarjetaProfesional" />
+
+      @if (error) { <p class="msg-error">⚠️ {{ error }} Vuelve a intentar.</p> }
+      @if (exito) { <p class="msg-ok">✅ {{ exito }}</p> }
+
+      <button class="btn" type="submit">Registrar veterinario</button>
+    </form>
+
+    <a class="link" routerLink="/veterinarios">Ver veterinarios registrados</a>
+  </div>
+</div>

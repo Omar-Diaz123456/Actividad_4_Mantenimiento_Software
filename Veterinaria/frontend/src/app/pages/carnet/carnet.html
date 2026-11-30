@@ -1,0 +1,144 @@
+<app-navbar class="no-print" />
+
+<div class="contenedor">
+  <div class="tarjeta tabla-card">
+    @if (!mascota) {
+      <h2>😕 Mascota no encontrada</h2>
+      <a class="link" routerLink="/carnets">Volver a carnets</a>
+    } @else {
+      <div class="cabecera">
+        <div>
+          <h2>💉 Carnet de vacunación</h2>
+          <p class="sub">{{ mascota.nombre }}</p>
+        </div>
+        <div class="no-print">
+          <button class="btn-chico" type="button" (click)="abrir()">🪪 Ver carnet</button>
+        </div>
+      </div>
+
+      <ul class="datos">
+        <li><strong>Mascota:</strong> {{ mascota.nombre }} ({{ mascota.especie }})</li>
+        <li><strong>Raza:</strong> {{ mascota.raza }} · <strong>Color:</strong> {{ mascota.color }}</li>
+        <li><strong>Edad:</strong> {{ mascota.edad }} años · <strong>Peso:</strong> {{ mascota.peso }} kg · <strong>Género:</strong> {{ mascota.genero }}</li>
+        <li><strong>Propietario:</strong> {{ propietario }}</li>
+      </ul>
+
+      <div class="no-print">
+        <form (ngSubmit)="aplicar()">
+          <div class="fila">
+            <div>
+              <label for="vacuna">Vacuna</label>
+              <input id="vacuna" name="vacuna" list="sugeridas" [(ngModel)]="form.nombre" />
+              <datalist id="sugeridas">
+                @for (s of sugeridas; track s) { <option [value]="s"></option> }
+              </datalist>
+            </div>
+            <div>
+              <label for="fecha">Fecha de aplicación</label>
+              <input id="fecha" name="fecha" type="date" [max]="hoy" [(ngModel)]="form.fecha" />
+            </div>
+          </div>
+
+          <label for="proxima">Próxima dosis (opcional)</label>
+          <input id="proxima" name="proxima" type="date" [(ngModel)]="form.proximaDosis" />
+
+          @if (error) { <p class="msg-error">⚠️ {{ error }}</p> }
+          <button class="btn" type="submit">Registrar vacuna</button>
+        </form>
+      </div>
+
+      <h3 class="menu-titulo">Vacunas aplicadas</h3>
+      @if (lista.length === 0) {
+        <p class="vacio">Esta mascota aún no tiene vacunas registradas.</p>
+      } @else {
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr><th>Vacuna</th><th>Fecha</th><th>Próxima dosis</th><th class="no-print"></th></tr>
+            </thead>
+            <tbody>
+              @for (v of lista; track v.idVacuna) {
+                <tr>
+                  <td>{{ v.nombre }}</td>
+                  <td>{{ v.fecha }}</td>
+                  <td [class.vencida]="v.proximaDosis && v.proximaDosis < hoy">
+                    {{ v.proximaDosis || '—' }} {{ v.proximaDosis && v.proximaDosis < hoy ? '(vencida)' : '' }}
+                  </td>
+                  <td class="no-print"><button class="mini rojo" (click)="eliminar(v)">🗑️</button></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+
+      <a class="link no-print" routerLink="/carnets">← Volver a carnets</a>
+    }
+  </div>
+</div>
+
+@if (abierto && mascota) {
+  <div class="carnet-overlay" (click)="cerrar()">
+    <div class="carnet-card" (click)="$event.stopPropagation()">
+      <div class="carnet-head">
+        <span>🐾 Carnet de vacunación</span>
+        <button class="carnet-x no-print" type="button" (click)="cerrar()" title="Cerrar">✕</button>
+      </div>
+
+      <div class="carnet-tabs no-print">
+        <button type="button" [class.on]="cara === 'datos'" (click)="cara = 'datos'">🪪 Datos</button>
+        <button type="button" [class.on]="cara === 'vacunas'" (click)="cara = 'vacunas'">
+          💉 Vacunas ({{ lista.length }})
+        </button>
+      </div>
+
+      <div class="cara cara-datos" [class.oculta]="cara !== 'datos'">
+        <div class="carnet-nombre">{{ mascota.nombre }}</div>
+        <div class="carnet-grid">
+          <div><small>Especie</small><b>{{ mascota.especie }}</b></div>
+          <div><small>Raza</small><b>{{ mascota.raza }}</b></div>
+          <div><small>Color</small><b>{{ mascota.color }}</b></div>
+          <div><small>Género</small><b>{{ mascota.genero }}</b></div>
+          <div><small>Edad</small><b>{{ mascota.edad }} años</b></div>
+          <div><small>Peso</small><b>{{ mascota.peso }} kg</b></div>
+        </div>
+        <div class="carnet-dueno"><small>Propietario</small><b>{{ propietario }}</b></div>
+
+        @if (vencidas > 0) {
+          <p class="carnet-alerta">⚠️ {{ vencidas }} vacuna(s) con refuerzo vencido</p>
+        } @else if (lista.length > 0) {
+          <p class="carnet-ok">✅ Vacunación al día</p>
+        }
+      </div>
+
+      <div class="cara cara-vacunas" [class.oculta]="cara !== 'vacunas'">
+        @if (lista.length === 0) {
+          <p class="vacio">Aún no hay vacunas registradas.</p>
+        } @else {
+          <ul class="carnet-lista">
+            @for (v of lista; track v.idVacuna) {
+              <li [class.vence]="v.proximaDosis && v.proximaDosis < hoy">
+                <div>
+                  <b>{{ v.nombre }}</b>
+                  <small>Aplicada: {{ v.fecha }}</small>
+                </div>
+                <span>
+                  @if (v.proximaDosis) {
+                    {{ v.proximaDosis < hoy ? 'Vencida' : 'Refuerzo' }}: {{ v.proximaDosis }}
+                  } @else {
+                    Sin refuerzo
+                  }
+                </span>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+
+      <div class="carnet-pie no-print">
+        <button class="btn-chico" type="button" (click)="imprimir()">🖨️ Imprimir</button>
+        <button class="btn-chico gris" type="button" (click)="cerrar()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+}

@@ -1,33 +1,59 @@
 <app-navbar />
+
 <div class="contenedor">
   <div class="tarjeta tabla-card">
-    <h2>📋 Registros guardados</h2>
-    <p class="sub">Mascotas registradas</p>
+    <div class="cabecera">
+      <div>
+        <h2>📋 Registros de mascotas</h2>
+        <p class="sub">Mostrando {{ mascotas.length }} de {{ total }} mascotas</p>
+      </div>
+      <a class="btn-chico" routerLink="/registrar-mascota">+ Nueva mascota</a>
+    </div>
+
+    <input
+      class="buscador"
+      name="busqueda"
+      [(ngModel)]="busqueda"
+      placeholder="🔍 Buscar por nombre, especie, raza o color..."
+    />
 
     @if (mascotas.length === 0) {
-      <p class="vacio">Aún no hay mascotas registradas.</p>
+      <p class="vacio">
+        {{ total === 0 ? 'Aún no hay mascotas registradas.' : 'No hay resultados para tu búsqueda.' }}
+      </p>
     } @else {
       <div class="scroll">
         <table>
           <thead>
             <tr>
-              <th>Nombre</th><th>Especie</th><th>Raza</th><th>Edad</th>
-              <th>Color</th><th>Peso</th><th>Género</th><th>Acciones</th>
+              <th>#</th>
+              <th>Nombre</th>
+              <th>Especie</th>
+              <th>Raza</th>
+              <th>Edad</th>
+              <th>Color</th>
+              <th>Peso</th>
+              <th>Género</th>
+              <th>Propietario</th>
+              <th>Acciones</th>
             </tr>
           </thead>
           <tbody>
-            @for (m of mascotas; track m.idMascota) {
+            @for (m of mascotas; track m.idMascota; let i = $index) {
               <tr>
+                <td>{{ i + 1 }}</td>
                 <td>{{ m.nombre }}</td>
                 <td>{{ m.especie }}</td>
                 <td>{{ m.raza }}</td>
-                <td>{{ m.edad }}</td>
+                <td>{{ m.edad }} años</td>
                 <td>{{ m.color }}</td>
                 <td>{{ m.peso }} kg</td>
                 <td>{{ m.genero }}</td>
+                <td>{{ nombrePropietario(m.idPropietario) }}</td>
                 <td class="acciones">
-                  <button class="mini" (click)="editar(m.idMascota)">✏️</button>
-                  <button class="mini rojo" (click)="eliminar(m)">🗑️</button>
+                  <button class="mini" title="Carnet de vacunas" (click)="carnet(m.idMascota)">💉</button>
+                  <button class="mini" title="Editar" (click)="editar(m.idMascota)">✏️</button>
+                  <button class="mini rojo" title="Eliminar" (click)="eliminar(m)">🗑️</button>
                 </td>
               </tr>
             }
@@ -35,7 +61,5 @@
         </table>
       </div>
     }
-
-    <a class="link" routerLink="/registrar-mascota">+ Registrar otra mascota</a>
   </div>
 </div>

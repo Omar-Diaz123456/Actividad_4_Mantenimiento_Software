@@ -1,10 +1,22 @@
 <app-navbar />
+
 <div class="contenedor">
   <div class="tarjeta ancha">
     <h2>🐾 Registrar mascota</h2>
-    <p class="sub">Ingresa los datos de tu mascota</p>
+    <p class="sub">Ingresa los datos de la mascota</p>
 
     <form (ngSubmit)="registrar()">
+      <label for="propietario">Propietario</label>
+      <select id="propietario" name="propietario" [(ngModel)]="mascota.idPropietario">
+        <option [ngValue]="null">Selecciona...</option>
+        @for (p of propietarios; track p.idPropietario) {
+          <option [ngValue]="p.idPropietario">{{ p.nombres }} {{ p.apellidos }} · {{ p.numeroDocumento }}</option>
+        }
+      </select>
+      @if (propietarios.length === 0) {
+        <p class="msg-error">Primero registra un propietario. <a routerLink="/propietarios/nuevo">Ir a registrar</a></p>
+      }
+
       <div class="fila">
         <div>
           <label for="nombre">Nombre</label>
@@ -36,7 +48,7 @@
       <div class="fila">
         <div>
           <label for="edad">Edad (años)</label>
-          <input id="edad" name="edad" type="number" [(ngModel)]="mascota.edad" />
+          <input id="edad" name="edad" type="number" step="1" min="0" [(ngModel)]="mascota.edad" />
         </div>
         <div>
           <label for="peso">Peso (kg)</label>
@@ -51,17 +63,12 @@
         <option value="Hembra">Hembra</option>
       </select>
 
-      @if (error) {
-        <p class="msg-error">⚠️ {{ error }} Vuelve a intentar.</p>
-      }
-      @if (exito) {
-        <p class="msg-ok">✅ {{ exito }}</p>
-      }
+      @if (error) { <p class="msg-error">⚠️ {{ error }} Vuelve a intentar.</p> }
+      @if (exito) { <p class="msg-ok">✅ {{ exito }}</p> }
 
       <button class="btn" type="submit">Registrar mascota</button>
     </form>
 
-    <button class="btn secundario" type="button" (click)="verRegistros()">Ver registros guardados</button>
-    <a class="link" routerLink="/login">Cerrar sesión</a>
+    <a class="link" routerLink="/ver-registros">Ver mascotas registradas</a>
   </div>
 </div>

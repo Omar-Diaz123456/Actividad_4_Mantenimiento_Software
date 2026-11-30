@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { SesionService } from '../../services/sesion';
 
 @Component({
   selector: 'app-login',
@@ -13,15 +14,18 @@ export class Login {
   password = '';
   error = '';
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, private sesion: SesionService) {}
 
   ingresar() {
     if (!this.correo.trim() || !this.password.trim()) {
       this.error = 'Completa todos los campos.';
       return;
     }
+    if (!this.sesion.login(this.correo, this.password)) {
+      this.error = 'Correo o contraseña incorrectos.';
+      return;
+    }
     this.error = '';
-    // TODO: conectar con el backend de Omar cuando esté listo
-    this.router.navigate(['/registrar-mascota']);
+    this.router.navigate(['/inicio']);
   }
 }

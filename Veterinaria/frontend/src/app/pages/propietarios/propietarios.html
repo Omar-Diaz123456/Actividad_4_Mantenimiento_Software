@@ -1,0 +1,41 @@
+<app-navbar />
+
+<div class="contenedor">
+  <div class="tarjeta tabla-card">
+    <div class="cabecera">
+      <div>
+        <h2>📋 Propietarios</h2>
+        <p class="sub">Mostrando {{ propietarios.length }} de {{ total }}</p>
+      </div>
+      <a class="btn-chico" routerLink="/propietarios/nuevo">+ Nuevo propietario</a>
+    </div>
+
+    <input class="buscador" name="busqueda" [(ngModel)]="busqueda" placeholder="🔍 Buscar por nombre, documento o correo..." />
+
+    @if (propietarios.length === 0) {
+      <p class="vacio">{{ total === 0 ? 'Aún no hay propietarios registrados.' : 'No hay resultados para tu búsqueda.' }}</p>
+    } @else {
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Nombre</th><th>Documento</th><th>Correo</th><th>Teléfono</th><th>Dirección</th><th>Mascotas</th><th></th></tr>
+          </thead>
+          <tbody>
+            @for (p of propietarios; track p.idPropietario; let i = $index) {
+              <tr>
+                <td>{{ i + 1 }}</td>
+                <td>{{ p.nombres }} {{ p.apellidos }}</td>
+                <td>{{ p.numeroDocumento }}</td>
+                <td>{{ p.correo }}</td>
+                <td>{{ p.telefono }}</td>
+                <td>{{ p.direccion }}</td>
+                <td>{{ cantidadMascotas(p.idPropietario) }}</td>
+                <td><button class="mini rojo" (click)="eliminar(p)">🗑️</button></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>

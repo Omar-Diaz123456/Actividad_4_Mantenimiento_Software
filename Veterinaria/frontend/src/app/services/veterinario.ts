@@ -1,24 +1,21 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { guardar, leer, siguienteId } from './almacen';
+import { HistoriaService } from './historia';
 
 export interface Veterinario {
   idVeterinario: number;
   nombre: string;
   numeroDocumento: string;
-  fechaContrato: string; // formato yyyy-MM-dd
+  fechaContrato: string; // yyyy-MM-dd
   cargo: string;
   numeroTarjetaProfesional: string;
 }
 
 @Injectable({ providedIn: 'root' })
 export class VeterinarioService {
+  private veterinarios: Veterinario[] = leer<Veterinario[]>('veterinarios', []);
 
-  private UrlInsertarVeterinario = "http://localhost:8080/InsertarVeterinario";
-
-  private veterinarios: Veterinario[] = [];
-  private contador = 1;
-
-  constructor(private http: HttpClient) {}
+  constructor(private historias: HistoriaService) {}
 
   listar(): Veterinario[] {
     return this.veterinarios;
@@ -28,14 +25,21 @@ export class VeterinarioService {
     return this.veterinarios.find((v) => v.idVeterinario === id);
   }
 
-  agregar(v: any) {
-    //this.veterinarios.push({ ...v, idVeterinario: this.contador++ });
-    // TODO: POST al backend de Omar
-    return this.http.post(this.UrlInsertarVeterinario, v);
+  /** Devuelve un mensaje de error, o null si se guardó bien. */
+  agregar(v: Omit<Veterinario, 'idVeterinario'>): string | null {
+    if (this.veterinarios.some((x) => x.numeroDocumento === v.numeroDocumento)) {
+      return 'Ya existe un veterinario con ese documento.';
+    }
+    this.veterinarios.push({ ...v, idVeterinario: siguienteId(this.veterinarios, 'idVeterinario') });
+    guardar('veterinarios', this.veterinarios);
+    return null;
   }
 
-  eliminar(id: number) {
+  /** false si no se pudo eliminar porque tiene historias asociadas. */
+  eliminar(id: number): boolean {
+    if (this.historias.tieneVeterinario(id)) return false;
     this.veterinarios = this.veterinarios.filter((v) => v.idVeterinario !== id);
-    // TODO: DELETE al backend de Omar
+    guardar('veterinarios', this.veterinarios);
+    return true;
   }
 }
